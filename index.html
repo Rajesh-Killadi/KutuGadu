@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>A Little Surprise For You ✨</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html,body{
+      width:100%;
+      overflow-x:hidden;
+    }
+
+    body{
+
+      font-family:'Poppins',sans-serif;
+
+      background:
+      linear-gradient(
+      135deg,
+      #0f0c29,
+      #302b63,
+      #24243e);
+
+      color:white;
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+      overflow-y:auto;
+
+      animation:pageFade 1.5s ease;
+
+      position:relative;
+
+    }
+
+    body::before{
+
+      content:"";
+
+      position:fixed;
+
+      width:500px;
+      height:500px;
+
+      background:
+      radial-gradient(
+      circle,
+      rgba(255,105,180,0.25),
+      transparent 70%);
+
+      top:-150px;
+      right:-150px;
+
+      filter:blur(40px);
+
+      z-index:0;
+
+    }
+
+    @keyframes pageFade{
+
+      from{
+        opacity:0;
+      }
+
+      to{
+        opacity:1;
+      }
+
+    }
+
+    /* FLOATING ITEMS */
+
+    .floating{
+
+      position:fixed;
+
+      top:100vh;
+
+      z-index:0;
+
+      opacity:0.8;
+
+      pointer-events:none;
+
+      animation:floatUp linear infinite;
+
+      filter:drop-shadow(
+      0 0 10px rgba(255,255,255,0.4));
+
+    }
+
+    @keyframes floatUp{
+
+      0%{
+
+        transform:
+        translateY(100vh)
+        scale(0);
+
+        opacity:0;
+
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+
+        transform:
+        translateY(-120vh)
+        scale(1.5);
+
+        opacity:0;
+
+      }
+
+    }
+
+    /* SCREEN */
+
+    .screen{
+
+      width:100%;
+
+      min-height:auto;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      flex-direction:column;
+
+      text-align:center;
+
+      padding:35px 20px;
+
+      position:relative;
+
+      z-index:2;
+
+    }
+
+    /* INTRO */
+
+    #intro h1{
+
+      font-size:44px;
+
+      margin-bottom:20px;
+
+      animation:glow 2s infinite alternate;
+
+    }
+
+    #typing{
+
+      font-size:22px;
+
+      max-width:700px;
+
+      line-height:1.8;
+
+      color:#ffd6e7;
+
+      opacity:0;
+
+      animation:fadeTyping 1.5s forwards;
+
+    }
+
+    @keyframes fadeTyping{
+
+      from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+      }
+
+    }
+
+    /* CURSOR */
+
+    .cursor{
+
+      display:inline-block;
+
+      margin-left:3px;
+
+      animation:blink 0.8s infinite;
+
+    }
+
+    @keyframes blink{
+
+      0%{
+        opacity:1;
+      }
+
+      50%{
+        opacity:0;
+      }
+
+      100%{
+        opacity:1;
+      }
+
+    }
+
+    /* GLOW */
+
+    @keyframes glow{
+
+      from{
+
+        text-shadow:
+        0 0 10px #ff4d88;
+
+      }
+
+      to{
+
+        text-shadow:
+        0 0 20px #ff4d88,
+        0 0 40px #ff4d88;
+
+      }
+
+    }
+
+    /* BALLOON */
+
+    #balloon-section{
+      display:none;
+    }
+
+    .balloon{
+
+      width:200px;
+      height:240px;
+
+      background:
+      linear-gradient(
+      135deg,
+      #ff4d88,
+      #ff6fa5);
+
+      border-radius:50%;
+
+      position:relative;
+
+      cursor:pointer;
+
+      animation:float 2s infinite ease-in-out;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      flex-direction:column;
+
+      box-shadow:
+      0 10px 40px
+      rgba(255,59,107,0.5);
+
+      transition:all 0.5s ease;
+
+    }
+
+    .balloon:hover{
+
+      transform:scale(1.05);
+
+    }
+
+    .balloon::after{
+
+      content:"";
+
+      position:absolute;
+
+      bottom:-60px;
+
+      width:2px;
+
+      height:60px;
+
+      background:white;
+
+    }
+
+    .balloon span{
+      font-size:70px;
+    }
+
+    .balloon p{
+
+      margin-top:10px;
+
+      font-size:18px;
+
+      padding:0 15px;
+
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* SHAKE */
+
+    @keyframes shake{
+
+      0%{
+        transform:translate(0);
+      }
+
+      25%{
+        transform:translate(5px,-5px);
+      }
+
+      50%{
+        transform:translate(-5px,5px);
+      }
+
+      75%{
+        transform:translate(5px,5px);
+      }
+
+      100%{
+        transform:translate(0);
+      }
+
+    }
+
+    /* FINAL SCREEN */
+
+    #final-screen{
+
+      display:none;
+
+      animation:fadeIn 1.5s ease;
+
+      padding-top:35px;
+
+      padding-bottom:35px;
+
+    }
+
+    @keyframes fadeIn{
+
+      from{
+
+        opacity:0;
+
+        transform:scale(0.7);
+
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+      }
+
+    }
+
+    /* PHOTO */
+
+    .photo-container{
+
+      position:relative;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      margin-bottom:18px;
+
+    }
+
+    .photo{
+
+      width:min(260px,78vw);
+
+      aspect-ratio:1/1;
+
+      object-fit:cover;
+
+      border-radius:26px;
+
+      border:5px solid rgba(255,255,255,0.8);
+
+      box-shadow:
+      0 0 30px rgba(255,255,255,0.2),
+      0 0 60px rgba(255,105,180,0.35);
+
+    }
+
+    /* CHOCOLATES */
+
+    .flower{
+
+      position:absolute;
+
+      font-size:34px;
+
+      animation:floatChocolate 3s ease-in-out infinite;
+
+    }
+
+    .left-flower{
+
+      left:-5px;
+      top:-8px;
+
+    }
+
+    .right-flower{
+
+      right:-5px;
+      top:-8px;
+
+    }
+
+    @keyframes floatChocolate{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* HEADING */
+
+    #final-screen h1{
+
+      font-size:34px;
+
+      line-height:1.4;
+
+      margin-top:12px;
+
+      margin-bottom:18px;
+
+      animation:glow 2s infinite alternate;
+
+      padding:0 8px;
+
+    }
+
+    /* MESSAGE */
+
+    .wish{
+
+      width:100%;
+
+      max-width:700px;
+
+      font-size:18px;
+
+      line-height:1.9;
+
+      color:#ffe6f0;
+
+      padding:22px 18px;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(12px);
+
+      border:
+      1px solid rgba(255,255,255,0.15);
+
+      border-radius:22px;
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.25);
+
+    }
+
+    /* SLIDESHOW */
+
+    .slideshow{
+
+      margin-top:24px;
+
+      font-size:17px;
+
+      color:#ffb6d0;
+
+      min-height:40px;
+
+      animation:fadeText 2s infinite;
+
+      text-align:center;
+
+      line-height:1.6;
+
+    }
+
+    @keyframes fadeText{
+
+      0%{
+        opacity:0;
+      }
+
+      50%{
+        opacity:1;
+      }
+
+      100%{
+        opacity:0;
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      body{
+
+        overflow-x:hidden;
+
+      }
+
+      .screen{
+
+        padding:
+        20px 16px 35px;
+
+        justify-content:flex-start;
+
+      }
+
+      #intro h1{
+
+        font-size:28px;
+
+        line-height:1.35;
+
+        margin-bottom:16px;
+
+      }
+
+      #typing{
+
+        font-size:17px;
+
+        line-height:1.7;
+
+        padding:0 6px;
+
+      }
+
+      .balloon{
+
+        width:155px;
+
+        height:190px;
+
+      }
+
+      .balloon span{
+
+        font-size:52px;
+
+      }
+
+      .balloon p{
+
+        font-size:15px;
+
+      }
+
+      .balloon::after{
+
+        height:45px;
+
+        bottom:-45px;
+
+      }
+
+      .photo{
+
+        width:78vw;
+
+        max-width:260px;
+
+      }
+
+      .flower{
+
+        font-size:28px;
+
+      }
+
+      #final-screen h1{
+
+        font-size:28px;
+
+      }
+
+      .wish{
+
+        font-size:17px;
+
+        line-height:1.8;
+
+      }
+
+      .slideshow{
+
+        font-size:15px;
+
+      }
+
+      .floating{
+
+        font-size:18px !important;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- INTRO -->
+
+  <div
+    id="intro"
+    class="screen"
+  >
+
+    <h1>
+      Just a tiny surprise for someone special ✨
+    </h1>
+
+    <div id="typing"></div>
+
+  </div>
+
+  <!-- BALLOON -->
+
+  <div
+    id="balloon-section"
+    class="screen"
+  >
+
+    <div
+      class="balloon"
+      id="balloon"
+    >
+
+      <span>🎈</span>
+
+      <p>
+        Tap to unlock your surprise ✨
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- FINAL SCREEN -->
+
+  <div
+    id="final-screen"
+    class="screen"
+  >
+
+    <div class="photo-container">
+
+      <div class="flower left-flower">
+        🍫
+      </div>
+
+      <img
+        src="kutu.jpeg"
+        class="photo"
+        alt="Special Person"
+      >
+
+      <div class="flower right-flower">
+        🍫
+      </div>
+
+    </div>
+
+    <h1>
+      You Make Everything Better ❤️
+    </h1>
+
+    <p class="wish">
+
+      Just wanted to remind you how special you are ✨
+
+      <br><br>
+
+      Your smile, your energy, your presence...
+      everything about you feels magical 💖
+
+      <br><br>
+
+      So this little surprise is only here
+      to make you smile today 🌸
+
+    </p>
+
+    <div
+      class="slideshow"
+      id="slideText"
+    ></div>
+
+  </div>
+
+  <!-- MUSIC -->
+
+  <audio
+    id="music"
+    src="untill.mpeg"
+    loop
+  ></audio>
+
+  <script>
+
+    // FLOATING ITEMS
+
+    function createFloatingElements(){
+
+      const items =
+      [
+        "❤️",
+        "✨",
+        "🌸",
+        "🧸",
+        "💖",
+        "🌙",
+        "💫",
+        "🍫"
+      ];
+
+      setInterval(()=>{
+
+        const element =
+        document.createElement("div");
+
+        element.classList.add(
+        "floating");
+
+        element.innerHTML =
+        items[Math.floor(
+        Math.random()*items.length)];
+
+        element.style.left =
+        Math.random()*100 + "vw";
+
+        element.style.fontSize =
+        Math.random()*25 + 20 + "px";
+
+        element.style.animationDuration =
+        Math.random()*5 + 5 + "s";
+
+        document.body.appendChild(
+        element);
+
+        setTimeout(()=>{
+          element.remove();
+        },10000);
+
+      },350);
+
+    }
+
+    createFloatingElements();
+
+    // TYPING EFFECT
+
+    const text =
+    "Hey you... ✨ Sometimes people deserve a little surprise just for existing ❤️";
+
+    let index = 0;
+
+    const typingElement =
+    document.getElementById(
+    "typing");
+
+    function typeText(){
+
+      if(index < text.length){
+
+        typingElement.innerHTML =
+
+        text.substring(
+        0,index + 1)
+
+        +
+
+        '<span class="cursor">|</span>';
+
+        index++;
+
+        setTimeout(typeText,90);
+
+      }
+
+      else{
+
+        typingElement.innerHTML =
+        text;
+
+        setTimeout(()=>{
+
+          document.getElementById(
+          "intro")
+
+          .style.transition =
+          "opacity 1.5s ease";
+
+          document.getElementById(
+          "intro")
+
+          .style.opacity = "0";
+
+          setTimeout(()=>{
+
+            document.getElementById(
+            "intro")
+
+            .style.display = "none";
+
+            document.getElementById(
+            "balloon-section")
+
+            .style.display = "flex";
+
+          },1500);
+
+        },2200);
+
+      }
+
+    }
+
+    typeText();
+
+    // BALLOON CLICK
+
+    const balloon =
+    document.getElementById(
+    "balloon");
+
+    balloon.addEventListener(
+    "click",()=>{
+
+      document.body.style.animation =
+      "shake 0.4s";
+
+      setTimeout(()=>{
+        document.body.style.animation =
+        "";
+      },400);
+
+      balloon.style.transform =
+      "scale(1.8)";
+
+      setTimeout(()=>{
+
+        createBlastParticles();
+
+        balloon.style.display =
+        "none";
+
+        document.getElementById(
+        "balloon-section")
+
+        .style.display = "none";
+
+        document.getElementById(
+        "final-screen")
+
+        .style.display = "flex";
+
+        document.getElementById(
+        "music").play();
+
+        createConfetti();
+
+      },350);
+
+    });
+
+    // BLAST PARTICLES
+
+    function createBlastParticles(){
+
+      for(let i=0;i<40;i++){
+
+        const particle =
+        document.createElement("div");
+
+        particle.innerHTML = "✨";
+
+        particle.style.position =
+        "fixed";
+
+        particle.style.left =
+        window.innerWidth/2 + "px";
+
+        particle.style.top =
+        window.innerHeight/2 + "px";
+
+        particle.style.fontSize =
+        Math.random()*20 + 15 + "px";
+
+        particle.style.zIndex =
+        "9999";
+
+        const x =
+        (Math.random()-0.5)*800;
+
+        const y =
+        (Math.random()-0.5)*800;
+
+        particle.animate([
+
+          {
+            transform:
+            "translate(0,0) scale(1)",
+            opacity:1
+          },
+
+          {
+            transform:
+            `translate(${x}px,${y}px)
+            scale(0)`,
+            opacity:0
+          }
+
+        ],{
+
+          duration:1200,
+
+          easing:"ease-out"
+
+        });
+
+        document.body.appendChild(
+        particle);
+
+        setTimeout(()=>{
+          particle.remove();
+        },1200);
+
+      }
+
+    }
+
+    // CONFETTI
+
+    function createConfetti(){
+
+      for(let i=0;i<120;i++){
+
+        const confetti =
+        document.createElement("div");
+
+        confetti.style.position =
+        "absolute";
+
+        confetti.style.width =
+        "8px";
+
+        confetti.style.height =
+        "8px";
+
+        confetti.style.background =
+
+        `hsl(
+        ${Math.random()*360},
+        100%,
+        50%)`;
+
+        confetti.style.left =
+
+        Math.random()*
+        window.innerWidth + "px";
+
+        confetti.style.top =
+        "-20px";
+
+        confetti.style.borderRadius =
+        "50%";
+
+        confetti.style.animation =
+
+        `fall
+        ${2+Math.random()*3}s
+        linear forwards`;
+
+        document.body.appendChild(
+        confetti);
+
+        setTimeout(()=>{
+          confetti.remove();
+        },5000);
+
+      }
+
+    }
+
+    // FALL
+
+    const style =
+    document.createElement("style");
+
+    style.innerHTML = `
+
+      @keyframes fall{
+
+        to{
+
+          transform:
+
+          translateY(110vh)
+
+          rotate(720deg);
+
+          opacity:0;
+
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(style);
+
+    // SLIDESHOW
+
+    const messages = [
+
+      "You deserve beautiful moments ✨",
+
+      "Some people just make life brighter ❤️",
+
+      "Your smile is dangerously cute 🌸",
+
+      "A little surprise for my favorite person 🧸",
+
+      "Keep being your amazing self 💖",
+
+      "You make ordinary moments feel special 🌙",
+
+      "This world is prettier with you in it ✨"
+
+    ];
+
+    let msgIndex = 0;
+
+    setInterval(()=>{
+
+      document.getElementById(
+      "slideText")
+
+      .innerHTML =
+      messages[msgIndex];
+
+      msgIndex =
+
+      (msgIndex + 1)
+
+      %
+
+      messages.length;
+
+    },2500);
+
+  </script>
+
+</body>
+
+</html>
